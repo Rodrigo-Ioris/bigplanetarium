@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planets – BigPlanetarium</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="BigPlanetarium – go to homepage">
+        <span class="logo-icon" aria-hidden="true">🪐</span>
+        <span class="logo-text">BigPlanetarium</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation menu">
+        <span class="burger-bar" aria-hidden="true"></span>
+        <span class="burger-bar" aria-hidden="true"></span>
+        <span class="burger-bar" aria-hidden="true"></span>
+      </button>
+      <nav id="main-nav" class="main-nav" role="navigation" aria-label="Main navigation">
+        <ul role="list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="planets.html" class="nav-link active" aria-current="page">Planets</a></li>
+          <li><a href="explore.html" class="nav-link">Explore</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero" aria-labelledby="page-title">
+      <canvas id="starCanvas" aria-hidden="true"></canvas>
+      <div class="page-hero-content">
+        <h1 id="page-title">The Planets</h1>
+        <p>Our Solar System's eight worlds, each extraordinary in its own way.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="filter-label">
+      <div class="container">
+        <p id="filter-label" class="sr-only">Filter planets by type</p>
+        <div class="filter-tabs" role="tablist" aria-label="Filter planets by type">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-filter="all">All Planets</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-filter="terrestrial">Terrestrial</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-filter="gas-giant">Gas Giants</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-filter="ice-giant">Ice Giants</button>
+        </div>
+
+        <ul id="planet-grid" class="planet-grid" role="list" aria-label="Planet cards">
+
+          <li class="planet-card" data-type="terrestrial" tabindex="0" aria-label="Mercury">
+            <div class="planet-card-img">
+              <!-- Local image: assets/images/mercury.jpg -->
+              <img src="assets/images/mercury.jpg"
+                   alt="Mercury shown as a spherical cratered grey and purple planet against a black starfield"
+                   width="300" height="300" loading="lazy" />
+            </div>
+            <div class="planet-card-body">
+              <h2 class="planet-name">Mercury</h2>
+              <span class="planet-badge terrestrial">Terrestrial</span>
+              <dl class="planet-stats">
+                <dt>Distance from Sun</dt><dd>57.9 million km</dd>
+                <dt>Day length</dt><dd>59 Earth days</dd>
+                <dt>Moons</dt><dd>0</dd>
+              </dl>
+              <p>The smallest planet and closest to the Sun. Its surface is covered in craters and experiences extreme temperature swings of over 600°C between day and night.</p>
+            </div>
+          </li>
+
+          <li class="planet-card" data-type="terrestrial" tabindex="0" aria-label="Venus">
+            <div class="planet-card-img">
+              <!-- Local image: assets/images/venus.jpg -->
+              <img src="assets/images/venus.jpg"
+                   alt="Venus shown as a glowing orange and yellow planet with fiery surface details against a dark starfield"
+                   width="300" height="300" loading="lazy" />
+            </div>
+            <div class="planet-card-body">
+              <h2 class="planet-name">Venus</h2>
+              <span class="planet-badge terrestrial">Terrestrial</span>
+              <dl class="planet-stats">
+                <dt>Distance from Sun</dt><dd>108.2 million km</dd>
+                <dt>Day length</dt><dd>243 Earth days</dd>
+                <dt>Moons</dt><dd>0</dd>
+              </dl>
+              <p>The hottest planet in the Solar System (462°C average). Its thick CO₂ atmosphere creates a runaway greenhouse effect.</p>
+            </div>
+          </li>
+
+          <li class="planet-card" data-type="terrestrial" tabindex="0" aria-label="Earth">
+            <div class="planet-card-img">
+              <!-- Local image: assets/images/earth.jpg -->
+              <img src="assets/images/earth.jpg"
+                   alt="Earth photographed from space showing blue oceans, white clouds and green landmasses"
+                   width="300" height="300" loading="lazy" />
+            </div>
+            <div class="planet-card-body">
+              <h2 class="planet-name">Earth</h2>
+              <span class="planet-badge terrestrial">Terrestrial</span>
+              <dl class="planet-stats">
+                <dt>Distance from Sun</dt><dd>149.6 million km</dd>
+                <dt>Day length</dt><dd>24 hours</dd>
+                <dt>Moons</dt><dd>1</dd>
+              </dl>
+              <p>Our home — the only known planet to harbour life. Earth's liquid water, protective magnetic field, and atmosphere make it uniquely habitable.</p>
+            </div>
+          </li>
+
+          <li class="planet-card" data-type="terrestrial" tabindex="0" aria-label="Mars">
+            <div class="planet-card-img">
+              <!-- Local image: assets/images/mars.jpg -->
+              <img src="assets/images/mars.jpg"
+                   alt="Mars shown as a reddish-orange planet with visible surface features and a dark starfield behind it"
+                   width="300" height="300" loading="lazy" />
+            </div>
+            <div class="planet-card-body">
+              <h2 class="planet-name">Mars</h2>
+              <span class="planet-badge terrestrial">Terrestrial</span>
+              <dl class="planet-stats">
+                <dt>Distance from Sun</dt><dd>227.9 million km</dd>
+                <dt>Day length</dt><dd>24h 37min</dd>
+                <dt>Moons</dt><dd>2</dd>
+              </dl>
+              <p>The "Red Planet", home to the tallest volcano (Olympus Mons, 21 km) and the longest canyon (Valles Marineris) in the Solar System.</p>
+            </div>
+          </li>
+
+          <li class="planet-card" data-type="gas-giant" tabindex="0" aria-label="Jupiter">
+            <div class="planet-card-img">
+              <!-- Local image: assets/images/jupiter.jpg -->
+              <img src="assets/images/jupiter.jpg"
+                   alt="Jupiter showing its iconic cream and brown cloud bands and the Great Red Spot storm against a black starfield"
+                   width="300" height="300" loading="lazy" />
+            </div>
+            <div class="planet-card-body">
+              <h2 class="planet-name">Jupiter</h2>
+              <span class="planet-badge gas-giant">Gas Giant</span>
+              <dl class="planet-stats">
+                <dt>Distance from Sun</dt><dd>778.5 million km</dd>
+                <dt>Day length</dt><dd>9h 56min</dd>
+                <dt>Moons</dt><dd>95</dd>
+              </dl>
+              <p>The largest planet — so massive it could contain all other planets combined. Its Great Red Spot is a storm raging for over 350 years.</p>
+            </div>
+          </li>
+
+          <li class="planet-card" data-type="gas-giant" tabindex="0" aria-label="Saturn">
+            <div class="planet-card-img">
+              <!-- Local image: assets/images/saturn.jpg -->
+              <img src="assets/images/saturn.jpg"
+                   alt="Saturn and its spectacular ring system shown against deep space"
+                   width="300" height="300" loading="lazy" />
+            </div>
+            <div class="planet-card-body">
+              <h2 class="planet-name">Saturn</h2>
+              <span class="planet-badge gas-giant">Gas Giant</span>
+              <dl class="planet-stats">
+                <dt>Distance from Sun</dt><dd>1.43 billion km</dd>
+                <dt>Day length</dt><dd>10h 42min</dd>
+                <dt>Moons</dt><dd>146</dd>
+              </dl>
+              <p>Famous for its spectacular rings made of ice and rock. Saturn is so low in density it would float on water!</p>
+            </div>
+          </li>
+
+          <li class="planet-card" data-type="ice-giant" tabindex="0" aria-label="Uranus">
+            <div class="planet-card-img">
+              <!-- Local image: assets/images/uranus.jpg -->
+              <img src="assets/images/uranos.jpg"
+                   alt="Uranus shown as a pale blue-green planet in space"
+                   width="300" height="300" loading="lazy" />
+            </div>
+            <div class="planet-card-body">
+              <h2 class="planet-name">Uranus</h2>
+              <span class="planet-badge ice-giant">Ice Giant</span>
+              <dl class="planet-stats">
+                <dt>Distance from Sun</dt><dd>2.87 billion km</dd>
+                <dt>Day length</dt><dd>17h 14min</dd>
+                <dt>Moons</dt><dd>28</dd>
+              </dl>
+              <p>Uranus spins on its side — its axis is tilted 98°, giving it the most extreme seasons of any planet.</p>
+            </div>
+          </li>
+
+          <li class="planet-card" data-type="ice-giant" tabindex="0" aria-label="Neptune">
+            <div class="planet-card-img">
+              <!-- Local image: assets/images/neptune.jpg -->
+              <img src="assets/images/neptune.jpg"
+                   alt="Neptune shown as a deep blue planet in space"
+                   width="300" height="300" loading="lazy" />
+            </div>
+            <div class="planet-card-body">
+              <h2 class="planet-name">Neptune</h2>
+              <span class="planet-badge ice-giant">Ice Giant</span>
+              <dl class="planet-stats">
+                <dt>Distance from Sun</dt><dd>4.5 billion km</dd>
+                <dt>Day length</dt><dd>16h 6min</dd>
+                <dt>Moons</dt><dd>16</dd>
+              </dl>
+              <p>The windiest planet — winds exceeding 2,100 km/h. One Neptune year equals 165 Earth years.</p>
+            </div>
+          </li>
+
+        </ul>
+        <p id="filter-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </section>
+
+    <section class="section planet-spotlight" aria-labelledby="spotlight-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="spotlight-title" class="section-title">🌟 Planet Spotlight: Saturn</h2>
+          <p class="section-lead">The jewel of the Solar System — and the planet with the most moons.</p>
+        </div>
+        <div class="two-col reverse">
+          <div class="text-block">
+            <h3>Why Saturn is special</h3>
+            <p>Saturn is a gas giant made up mostly of hydrogen and helium. With a diameter roughly nine times that of Earth, Saturn is the <strong>second-largest planet</strong> in our Solar System.</p>
+            <h3>Its magnificent rings</h3>
+            <p>Saturn's ring system extends up to <strong>282,000 km</strong> from the planet's centre — yet most rings are only about 10 metres thick! The rings are composed of billions of particles of ice and rock.</p>
+            <h3>A world of moons</h3>
+            <p>Saturn hosts <strong>146 confirmed moons</strong>. Titan, the largest, is bigger than Mercury and has lakes of liquid methane on its surface.</p>
+          </div>
+          <figure class="image-block">
+            <!-- Reusing local saturn image for the spotlight -->
+            <img
+              src="assets/images/saturn.jpg"
+              alt="Saturn and its ring system photographed from space, showing the planet's golden bands and iconic rings"
+              width="600" height="400" loading="lazy"
+            />
+            <figcaption>Saturn and its ring system. Credit: NASA/JPL-Caltech (public domain)</figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrapper" role="region" aria-label="Saturn statistics table" tabindex="0">
+          <table class="data-table">
+            <caption>Key statistics for Saturn</caption>
+            <thead>
+              <tr>
+                <th scope="col">Statistic</th>
+                <th scope="col">Value</th>
+                <th scope="col">Compared to Earth</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Diameter</td><td>116,460 km</td><td>9.1× Earth's</td></tr>
+              <tr><td>Mass</td><td>5.68 × 10²⁶ kg</td><td>95× Earth's</td></tr>
+              <tr><td>Distance from Sun</td><td>1.43 billion km</td><td>9.5 AU</td></tr>
+              <tr><td>Orbital period</td><td>29.5 years</td><td>29.5× longer</td></tr>
+              <tr><td>Moons</td><td>146</td><td>146× more</td></tr>
+              <tr><td>Average temperature</td><td>−178°C</td><td>Much colder</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p class="footer-logo">🪐 BigPlanetarium</p>
+      <nav aria-label="Footer navigation">
+        <ul role="list" class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planets.html">Planets</a></li>
+          <li><a href="explore.html">Explore</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">&copy; 2025 BigPlanetarium, Bristol. Images courtesy of NASA/JPL-Caltech (public domain).</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

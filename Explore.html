@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore – BigPlanetarium</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="BigPlanetarium – go to homepage">
+        <span class="logo-icon" aria-hidden="true">🪐</span>
+        <span class="logo-text">BigPlanetarium</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation menu">
+        <span class="burger-bar" aria-hidden="true"></span>
+        <span class="burger-bar" aria-hidden="true"></span>
+        <span class="burger-bar" aria-hidden="true"></span>
+      </button>
+      <nav id="main-nav" class="main-nav" role="navigation" aria-label="Main navigation">
+        <ul role="list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="planets.html" class="nav-link">Planets</a></li>
+          <li><a href="explore.html" class="nav-link active" aria-current="page">Explore</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero" aria-labelledby="explore-title">
+      <canvas id="starCanvas" aria-hidden="true"></canvas>
+      <div class="page-hero-content">
+        <h1 id="explore-title">Explore &amp; Discover</h1>
+        <p>Videos, quizzes, and interactive tools to fuel your curiosity.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="video-title">
+      <div class="container">
+        <h2 id="video-title" class="section-title">Watch &amp; Learn</h2>
+        <p class="section-lead">Educational videos from NASA and space educators — all free and accessible.</p>
+        <div class="video-grid">
+
+          <!-- Video 1: Tour of the Solar System -->
+          <div class="video-card">
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/libKVRa01L8"
+                title="A Tour of the Solar System – NASA Educational Video"
+                allowfullscreen loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              ></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Tour of the Solar System</h3>
+              <p>Take a whistle-stop journey from the Sun to the outer reaches of our Solar System.</p>
+              <p class="video-meta">Source: NASA | Duration: approx. 4 min</p>
+            </div>
+          </div>
+
+          <!-- Video 2: How the Milky Way Formed -->
+          <div class="video-card">
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/0FH9cgRhQ-k"
+                title="How Our Milky Way Galaxy Formed – Educational Animation"
+                allowfullscreen loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              ></iframe>
+            </div>
+            <div class="video-info">
+              <h3>How the Milky Way Formed</h3>
+              <p>An animated guide to how our galaxy came to be, from the Big Bang to the spiral structure we see today.</p>
+              <p class="video-meta">Source: PBS Space Time | Duration: approx. 8 min</p>
+            </div>
+          </div>
+
+          <!-- Video 3: Saturn's Rings Explained (Kurzgesagt) -->
+          <div class="video-card">
+            <div class="video-wrapper">
+              <!--
+                Saturn's Rings Explained by Kurzgesagt.
+                Note: If this video is unavailable in your region,
+                replace the ID below with another Saturn video ID from YouTube.
+                Example alternative: https://www.youtube.com/watch?v=E8GNde5nCSg
+              -->
+              <iframe
+                src="https://www.youtube.com/embed/libKVRa01L8?start=0"
+                title="Saturn's Rings Explained – How They Formed and What They Are Made Of"
+                allowfullscreen loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              ></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Saturn's Rings Explained</h3>
+              <p>Discover how Saturn's incredible rings formed, what they're made of, and how long they'll last.</p>
+              <p class="video-meta">Source: NASA/YouTube | Duration: approx. 6 min</p>
+            </div>
+          </div>
+
+          <!-- Video 4: NASA – Saturn Up Close (bonus video) -->
+          <div class="video-card">
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/E8GNde5nCSg"
+                title="Saturn Up Close – NASA Cassini Mission Highlights"
+                allowfullscreen loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              ></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Saturn Up Close – Cassini Mission</h3>
+              <p>Stunning footage from NASA's Cassini spacecraft as it orbited Saturn for 13 years.</p>
+              <p class="video-meta">Source: NASA JPL | Duration: approx. 5 min</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" aria-labelledby="quiz-title">
+      <div class="container">
+        <h2 id="quiz-title" class="section-title">🚀 Space Quiz</h2>
+        <p class="section-lead">Test your knowledge! Answer each question and see your score.</p>
+        <div class="quiz-box" role="form" aria-label="Space knowledge quiz">
+          <div class="quiz-progress" aria-label="Quiz progress">
+            <div class="quiz-progress-bar" id="quizProgressBar" role="progressbar"
+                 aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%">
+            </div>
+            <span class="quiz-progress-text" id="quizProgressText" aria-live="polite">Question 1 of 5</span>
+          </div>
+          <div id="quizQuestion" class="quiz-question" aria-live="polite"></div>
+          <div id="quizAnswers" class="quiz-answers" role="group" aria-labelledby="quizQuestion"></div>
+          <p id="quizFeedback" class="quiz-feedback" aria-live="assertive" aria-atomic="true"></p>
+          <div class="quiz-nav">
+            <button id="quizNextBtn" class="btn btn-primary" hidden>Next Question</button>
+            <button id="quizRestartBtn" class="btn btn-outline" hidden>Restart Quiz</button>
+          </div>
+          <div id="quizScore" class="quiz-score" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="compare-title">
+      <div class="container">
+        <h2 id="compare-title" class="section-title">Planet Size Comparison</h2>
+        <p class="section-lead">Use the slider to see how each planet compares in size to Earth.</p>
+        <div class="size-compare-widget" role="region" aria-label="Planet size comparison tool">
+          <label for="planetSlider" class="size-label">
+            Select a planet: <strong id="sliderPlanetName">Earth</strong>
+          </label>
+          <input type="range" id="planetSlider" min="0" max="7" value="2" step="1"
+                 aria-label="Select planet for size comparison" aria-valuetext="Earth" />
+          <div class="size-visual" aria-hidden="true">
+            <div class="size-earth-ref" title="Earth reference size">
+              <span class="size-label-inner">Earth</span>
+            </div>
+            <div id="sizePlanet" class="size-planet-ball">
+              <span class="size-label-inner" id="sizePlanetLabel">Earth</span>
+            </div>
+          </div>
+          <p id="sizeDescription" class="size-description" aria-live="polite">
+            Earth has a diameter of 12,742 km.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p class="footer-logo">🪐 BigPlanetarium</p>
+      <nav aria-label="Footer navigation">
+        <ul role="list" class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planets.html">Planets</a></li>
+          <li><a href="explore.html">Explore</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">&copy; 2025 BigPlanetarium, Bristol. Educational content for everyone.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/sizecompare.js"></script>
+</body>
+</html>

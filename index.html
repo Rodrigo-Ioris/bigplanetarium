@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BigPlanetarium – Explore the Milky Way</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="BigPlanetarium – go to homepage">
+        <span class="logo-icon" aria-hidden="true">🪐</span>
+        <span class="logo-text">BigPlanetarium</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation menu">
+        <span class="burger-bar" aria-hidden="true"></span>
+        <span class="burger-bar" aria-hidden="true"></span>
+        <span class="burger-bar" aria-hidden="true"></span>
+      </button>
+      <nav id="main-nav" class="main-nav" role="navigation" aria-label="Main navigation">
+        <ul role="list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="planets.html" class="nav-link">Planets</a></li>
+          <li><a href="explore.html" class="nav-link">Explore</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="starCanvas" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Welcome to</p>
+        <h1 id="hero-title" class="hero-title">BigPlanetarium</h1>
+        <p class="hero-subtitle">
+          Embark on a journey through our magnificent Milky Way galaxy —
+          from scorching Mercury to the icy depths of Neptune.
+        </p>
+        <div class="hero-cta">
+          <a href="planets.html" class="btn btn-primary">Explore Planets</a>
+          <a href="explore.html" class="btn btn-outline">Watch &amp; Learn</a>
+        </div>
+      </div>
+      <div class="hero-planet" aria-hidden="true">
+        <div class="planet-ring"></div>
+        <div class="planet-body"></div>
+      </div>
+    </section>
+
+    <section class="section galaxy-overview" aria-labelledby="galaxy-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="galaxy-title" class="section-title">Our Milky Way Galaxy</h2>
+          <p class="section-lead">
+            A barred spiral galaxy approximately <strong>100,000 light-years</strong> across,
+            home to over <strong>200 billion stars</strong> — including our own Sun.
+          </p>
+        </div>
+        <div class="two-col">
+          <div class="text-block">
+            <h3>What is the Milky Way?</h3>
+            <p>
+              The Milky Way is the galaxy that contains our Solar System. Its name describes
+              its appearance from Earth — a hazy band of light formed by stars too distant to
+              distinguish individually. On a clear night far from city lights, you can see this
+              band stretching across the sky.
+            </p>
+            <p>
+              Our Solar System sits roughly 26,000 light-years from the galactic centre, on
+              the inner edge of the Orion Arm. It takes our Sun approximately
+              <strong>225–250 million years</strong> to complete one orbit of the Milky Way.
+            </p>
+            <p>
+              At the very centre of the Milky Way lurks <strong>Sagittarius A*</strong>,
+              a supermassive black hole with a mass roughly four million times that of the Sun.
+            </p>
+          </div>
+          <figure class="image-block">
+            <!-- Local image saved in assets/images/milkyway.jpg -->
+            <img
+              src="assets/images/milkyway.jpg"
+              alt="Composite image of the centre of the Milky Way galaxy showing colourful nebulae, gas clouds and thousands of stars in purple, red and blue tones"
+              width="600" height="400" loading="lazy"
+            />
+            <figcaption>The centre of the Milky Way. Credit: NASA/JPL-Caltech (public domain)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section facts-section" aria-labelledby="facts-title">
+      <div class="container">
+        <h2 id="facts-title" class="section-title">Solar System Fast Facts</h2>
+        <ul class="fact-cards" role="list" aria-label="Solar system facts">
+          <li class="fact-card" tabindex="0">
+            <span class="fact-icon" aria-hidden="true">☀️</span>
+            <h3 class="fact-label">The Sun</h3>
+            <p class="fact-value">Makes up <strong>99.86%</strong> of the Solar System's total mass.</p>
+          </li>
+          <li class="fact-card" tabindex="0">
+            <span class="fact-icon" aria-hidden="true">🌍</span>
+            <h3 class="fact-label">8 Planets</h3>
+            <p class="fact-value">From tiny Mercury to giant Jupiter, each planet is unique.</p>
+          </li>
+          <li class="fact-card" tabindex="0">
+            <span class="fact-icon" aria-hidden="true">💫</span>
+            <h3 class="fact-label">200+ Billion Stars</h3>
+            <p class="fact-value">The Milky Way contains an estimated 100–400 billion stars.</p>
+          </li>
+          <li class="fact-card" tabindex="0">
+            <span class="fact-icon" aria-hidden="true">🌑</span>
+            <h3 class="fact-label">200+ Moons</h3>
+            <p class="fact-value">Our Solar System has over 200 known natural satellites.</p>
+          </li>
+          <li class="fact-card" tabindex="0">
+            <span class="fact-icon" aria-hidden="true">☄️</span>
+            <h3 class="fact-label">Asteroids &amp; Comets</h3>
+            <p class="fact-value">Millions of asteroids orbit in the belt between Mars and Jupiter.</p>
+          </li>
+          <li class="fact-card" tabindex="0">
+            <span class="fact-icon" aria-hidden="true">🕳️</span>
+            <h3 class="fact-label">Sagittarius A*</h3>
+            <p class="fact-value">A supermassive black hole 4 million times the mass of our Sun.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <h2 id="cta-title">Ready to dive deeper?</h2>
+        <p>Explore individual planets, watch space documentaries, and test your knowledge.</p>
+        <a href="planets.html" class="btn btn-primary btn-lg">Explore the Planets →</a>
+      </div>
+    </section>
+
+    <!-- Ambient audio player fixed bottom-right -->
+    <div class="audio-player" role="region" aria-label="Background space music">
+      <p class="audio-label">🎵 Space Ambient</p>
+      <audio controls loop>
+        <source src="assets/audio/space-ambient.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p class="footer-logo">🪐 BigPlanetarium</p>
+      <nav aria-label="Footer navigation">
+        <ul role="list" class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planets.html">Planets</a></li>
+          <li><a href="explore.html">Explore</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">
+        &copy; 2025 BigPlanetarium, Bristol. Educational content for everyone.
+        Images courtesy of NASA &amp; ESO (public domain).
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1002 @@
+/* =============================================================
+   BigPlanetarium – style.css
+   Author: BigPlanetarium / Bath Spa University CCO4007
+   Description: Main stylesheet for all pages.
+   Accessibility: WCAG 2.1 AA compliant colour contrast,
+   focus indicators, reduced-motion support.
+   ============================================================= */
+
+/* ---------------------------------------------------------------
+   1. CSS CUSTOM PROPERTIES (design tokens)
+--------------------------------------------------------------- */
+:root {
+  /* Colour palette */
+  --colour-bg:          #07080f;   /* near-black background */
+  --colour-surface:     #0f1124;   /* card surfaces */
+  --colour-surface-2:   #161930;   /* elevated surface */
+  --colour-border:      #252a4a;   /* subtle borders */
+
+  --colour-primary:     #5b9cf6;   /* sky blue – main accent */
+  --colour-primary-dk:  #3a7bd5;   /* darker blue for hover */
+  --colour-accent:      #f4c842;   /* golden yellow – highlights */
+  --colour-accent-glow: #f4c84240; /* transparent accent for glows */
+
+  --colour-text:        #e4e8ff;   /* primary text (high contrast) */
+  --colour-text-muted:  #8b92b8;   /* secondary text */
+  --colour-caption:     #6b729a;   /* captions / metadata */
+
+  /* Typography */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body:    'Nunito', sans-serif;
+
+  /* Spacing scale */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  1.5rem;
+  --space-lg:  3rem;
+  --space-xl:  6rem;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Transitions */
+  --transition: 200ms ease;
+}
+
+/* ---------------------------------------------------------------
+   2. RESET & BASE
+--------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Smooth scrolling for same-page anchor links */
+  scroll-behavior: smooth;
+  font-size: 100%; /* respects user browser font-size preference */
+}
+
+body {
+  background-color: var(--colour-bg);
+  color: var(--colour-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------
+   3. ACCESSIBILITY UTILITIES
+--------------------------------------------------------------- */
+
+/* Screen-reader-only text — visually hidden but read by SR */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* Skip navigation link — becomes visible on focus */
+.skip-link {
+  position: absolute;
+  top: -999px;
+  left: 1rem;
+  background: var(--colour-accent);
+  color: #000;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  z-index: 9999;
+  text-decoration: none;
+  transition: top var(--transition);
+}
+.skip-link:focus {
+  top: 1rem; /* slide into view when focused */
+}
+
+/* Global focus ring — highly visible for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--colour-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------------------------------------------------------------
+   4. TYPOGRAPHY
+--------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  color: var(--colour-text);
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+h3 { font-size: clamp(1.1rem, 2.5vw, 1.5rem); }
+
+p { margin-bottom: var(--space-sm); }
+p:last-child { margin-bottom: 0; }
+
+strong { color: var(--colour-accent); font-weight: 700; }
+
+a {
+  color: var(--colour-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--colour-accent); }
+
+/* Readable line length for body text */
+p, li { max-width: 70ch; }
+
+/* ---------------------------------------------------------------
+   5. LAYOUT HELPERS
+--------------------------------------------------------------- */
+.container {
+  width: min(1100px, 92vw);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-xl);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.two-col.reverse { direction: rtl; }
+.two-col.reverse > * { direction: ltr; }
+
+.section-header {
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+.section-title {
+  margin-bottom: var(--space-sm);
+}
+.section-lead {
+  color: var(--colour-text-muted);
+  font-size: 1.1rem;
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+/* ---------------------------------------------------------------
+   6. BUTTONS
+--------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: var(--colour-primary);
+  color: #07080f;
+}
+.btn-primary:hover {
+  background: var(--colour-accent);
+  color: #07080f;
+}
+
+.btn-outline {
+  border-color: var(--colour-primary);
+  color: var(--colour-primary);
+  background: transparent;
+}
+.btn-outline:hover {
+  border-color: var(--colour-accent);
+  color: var(--colour-accent);
+}
+
+.btn-sm { padding: 0.4rem 0.9rem; font-size: 0.75rem; }
+.btn-lg { padding: 0.85rem 2rem; font-size: 1rem; }
+
+/* ---------------------------------------------------------------
+   7. HEADER & NAVIGATION
+--------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7, 8, 15, 0.9);
+  /* Backdrop blur for glassmorphism effect */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--space-md);
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--colour-text);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+.logo:hover { color: var(--colour-accent); }
+.logo-icon { font-size: 1.5rem; }
+
+/* Nav links */
+.main-nav ul {
+  display: flex;
+  gap: var(--space-md);
+  list-style: none;
+}
+.nav-link {
+  color: var(--colour-text-muted);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--colour-accent);
+  border-bottom-color: var(--colour-accent);
+}
+
+/* Hamburger button (mobile) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+.burger-bar {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--colour-text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* ---------------------------------------------------------------
+   8. HERO (homepage)
+--------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  padding: var(--space-xl) var(--space-sm);
+}
+
+#starCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--colour-accent);
+  margin-bottom: var(--space-xs);
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 9vw, 5rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #e4e8ff 40%, var(--colour-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-sm);
+  line-height: 1.1;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--colour-text-muted);
+  max-width: 60ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-md);
+}
+
+.hero-cta {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Animated decorative planet */
+.hero-planet {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 1;
+}
+.planet-body {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #a97cf8, #4b3088 60%, #1a0a40);
+  box-shadow: 0 0 60px 20px rgba(100, 60, 220, 0.3);
+  animation: float 6s ease-in-out infinite;
+}
+.planet-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 290px;
+  height: 60px;
+  border: 6px solid rgba(200, 180, 255, 0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(70deg);
+  animation: float 6s ease-in-out infinite;
+  animation-delay: -0.5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-20px); }
+}
+.planet-ring {
+  animation: floatRing 6s ease-in-out infinite;
+  animation-delay: -0.5s;
+}
+@keyframes floatRing {
+  0%, 100% { transform: translate(-50%, -50%) rotateX(70deg) translateY(0); }
+  50%       { transform: translate(-50%, -50%) rotateX(70deg) translateY(-20px); }
+}
+
+/* ---------------------------------------------------------------
+   9. PAGE HERO (inner pages)
+--------------------------------------------------------------- */
+.page-hero {
+  position: relative;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: var(--space-lg) var(--space-sm);
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+}
+.page-hero h1 {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  margin-bottom: var(--space-xs);
+}
+.page-hero p {
+  color: var(--colour-text-muted);
+  font-size: 1.1rem;
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+/* ---------------------------------------------------------------
+   10. FACT CARDS
+--------------------------------------------------------------- */
+.fact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.fact-card {
+  background: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  transition: border-color var(--transition), transform var(--transition);
+  cursor: default;
+}
+.fact-card:hover,
+.fact-card:focus {
+  border-color: var(--colour-primary);
+  transform: translateY(-4px);
+}
+.fact-icon { font-size: 2rem; display: block; margin-bottom: var(--space-xs); }
+.fact-label {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--colour-accent);
+  margin-bottom: var(--space-xs);
+}
+.fact-value {
+  color: var(--colour-text-muted);
+  font-size: 0.95rem;
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------------
+   11. CTA BAND
+--------------------------------------------------------------- */
+.cta-band {
+  background: linear-gradient(135deg, #0d1540 0%, #1a0a50 100%);
+  border-top: 1px solid var(--colour-border);
+  border-bottom: 1px solid var(--colour-border);
+}
+.cta-inner {
+  text-align: center;
+}
+.cta-inner h2 { margin-bottom: var(--space-xs); }
+.cta-inner p  { color: var(--colour-text-muted); margin-bottom: var(--space-md); }
+
+/* ---------------------------------------------------------------
+   12. GALAXY OVERVIEW
+--------------------------------------------------------------- */
+.galaxy-overview .text-block h3 {
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-xs);
+  color: var(--colour-accent);
+}
+.image-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.image-block img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--colour-border);
+  /* Important: alt text is provided on every image for accessibility */
+}
+.image-block figcaption {
+  font-size: 0.8rem;
+  color: var(--colour-caption);
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------
+   13. PLANET CARDS (planets.html)
+--------------------------------------------------------------- */
+/* Filter tabs */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.tab-btn {
+  background: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  color: var(--colour-text-muted);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+.tab-btn:hover {
+  border-color: var(--colour-primary);
+  color: var(--colour-primary);
+}
+.tab-btn.active,
+.tab-btn[aria-selected="true"] {
+  background: var(--colour-primary);
+  border-color: var(--colour-primary);
+  color: #000;
+}
+
+/* Planet grid */
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.planet-card {
+  background: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.planet-card:hover,
+.planet-card:focus {
+  transform: translateY(-6px);
+  border-color: var(--colour-primary);
+}
+
+/* Hidden state for filter */
+.planet-card.hidden {
+  display: none;
+}
+
+.planet-card-img img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.planet-card-body {
+  padding: var(--space-sm);
+}
+.planet-name {
+  font-size: 1.3rem;
+  margin-bottom: var(--space-xs);
+}
+
+/* Planet type badges */
+.planet-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+.planet-badge.terrestrial { background: #1c3a5e; color: #7ec8f8; }
+.planet-badge.gas-giant   { background: #3a2a00; color: #f4c842; }
+.planet-badge.ice-giant   { background: #1a2e4a; color: #90d5f5; }
+
+/* Planet stats definition list */
+.planet-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  margin-bottom: var(--space-sm);
+  color: var(--colour-text-muted);
+}
+.planet-stats dt { font-weight: 700; color: var(--colour-text-muted); }
+.planet-stats dd { color: var(--colour-text); }
+
+.planet-card p {
+  font-size: 0.875rem;
+  color: var(--colour-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+/* ---------------------------------------------------------------
+   14. PLANET SPOTLIGHT + DATA TABLE
+--------------------------------------------------------------- */
+.planet-spotlight { background: var(--colour-surface); }
+.planet-spotlight .text-block h3 {
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-xs);
+  color: var(--colour-accent);
+}
+
+/* Scrollable wrapper for wide tables (accessibility / mobile) */
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--colour-border);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.data-table caption {
+  /* Accessible table caption */
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  color: var(--colour-accent);
+  background: var(--colour-surface-2);
+}
+.data-table th,
+.data-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--colour-border);
+  text-align: left;
+}
+.data-table thead th {
+  background: var(--colour-surface-2);
+  color: var(--colour-accent);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.data-table tbody tr:hover {
+  background: var(--colour-surface-2);
+}
+
+/* ---------------------------------------------------------------
+   15. VIDEO GRID (explore.html)
+--------------------------------------------------------------- */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-md);
+}
+.video-card {
+  background: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Responsive 16:9 video wrapper */
+.video-wrapper {
+  position: relative;
+  padding-top: 56.25%; /* 16:9 ratio */
+}
+.video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-info {
+  padding: var(--space-sm);
+}
+.video-info h3 {
+  margin-bottom: var(--space-xs);
+  font-size: 1rem;
+}
+.video-info p {
+  font-size: 0.875rem;
+  color: var(--colour-text-muted);
+}
+.video-meta {
+  font-size: 0.75rem !important;
+  color: var(--colour-caption) !important;
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------
+   16. QUIZ (explore.html)
+--------------------------------------------------------------- */
+.quiz-section { background: var(--colour-surface); }
+
+.quiz-box {
+  background: var(--colour-surface-2);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+/* Progress bar */
+.quiz-progress {
+  position: relative;
+  background: var(--colour-border);
+  border-radius: 100px;
+  height: 8px;
+  margin-bottom: var(--space-sm);
+}
+.quiz-progress-bar {
+  height: 100%;
+  background: var(--colour-primary);
+  border-radius: 100px;
+  transition: width 400ms ease;
+}
+.quiz-progress-text {
+  position: absolute;
+  right: 0;
+  top: -1.5rem;
+  font-size: 0.75rem;
+  color: var(--colour-text-muted);
+}
+
+.quiz-question {
+  font-size: 1.1rem;
+  font-family: var(--font-display);
+  margin-bottom: var(--space-sm);
+  min-height: 2rem;
+}
+
+.quiz-answers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+.quiz-answer-btn {
+  background: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  color: var(--colour-text);
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: background var(--transition), border-color var(--transition);
+}
+.quiz-answer-btn:hover:not(:disabled) {
+  background: var(--colour-surface-2);
+  border-color: var(--colour-primary);
+}
+.quiz-answer-btn.correct {
+  background: #0d3320;
+  border-color: #2ecc71;
+  color: #2ecc71;
+}
+.quiz-answer-btn.incorrect {
+  background: #3a0d0d;
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.quiz-feedback {
+  min-height: 1.5rem;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.quiz-nav { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+
+.quiz-score {
+  text-align: center;
+  padding: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+.quiz-score-number { font-size: 3rem; color: var(--colour-accent); }
+
+/* ---------------------------------------------------------------
+   17. SIZE COMPARISON (explore.html)
+--------------------------------------------------------------- */
+.size-compare-widget {
+  background: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.size-label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+}
+
+#planetSlider {
+  width: 100%;
+  accent-color: var(--colour-primary); /* colors the slider thumb */
+  margin-bottom: var(--space-md);
+  cursor: pointer;
+}
+
+.size-visual {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-md);
+  height: 200px;
+  padding: var(--space-sm);
+  background: var(--colour-surface-2);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-sm);
+}
+
+.size-earth-ref,
+.size-planet-ball {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 400ms ease, height 400ms ease, background 400ms ease;
+  position: relative;
+}
+
+.size-earth-ref {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 35% 35%, #4fc3f7, #1565c0);
+  flex-shrink: 0;
+}
+
+.size-planet-ball {
+  background: radial-gradient(circle at 35% 35%, #ccc, #555);
+}
+
+.size-label-inner {
+  position: absolute;
+  bottom: -1.4rem;
+  font-size: 0.65rem;
+  font-family: var(--font-display);
+  white-space: nowrap;
+  color: var(--colour-text-muted);
+}
+
+.size-description {
+  font-size: 0.9rem;
+  color: var(--colour-text-muted);
+  min-height: 1.5rem;
+}
+
+/* ---------------------------------------------------------------
+   18. FOOTER
+--------------------------------------------------------------- */
+.site-footer {
+  background: var(--colour-surface);
+  border-top: 1px solid var(--colour-border);
+  padding: var(--space-lg) var(--space-sm);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.footer-nav {
+  display: flex;
+  gap: var(--space-md);
+  list-style: none;
+}
+.footer-nav a {
+  color: var(--colour-text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+.footer-nav a:hover { color: var(--colour-accent); }
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: var(--colour-caption);
+}
+
+/* ---------------------------------------------------------------
+   19. RESPONSIVE DESIGN (mobile-first breakpoints)
+--------------------------------------------------------------- */
+
+/* Tablet and below */
+@media (max-width: 768px) {
+  /* Show hamburger button, hide nav by default */
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Navigation hidden off-screen until toggled */
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--colour-bg);
+    border-top: 1px solid var(--colour-border);
+    padding: var(--space-sm);
+    display: none; /* toggled by JS */
+  }
+
+  /* When nav is open */
+  .main-nav.open {
+    display: block;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  /* Switch 2-col to single column */
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+  .two-col.reverse { direction: ltr; }
+
+  /* Hero planet hidden on small screens to reduce clutter */
+  .hero-planet { display: none; }
+
+  /* Section padding reduced */
+  .section { padding-block: var(--space-lg); }
+}
+
+/* Very small screens */
+@media (max-width: 420px) {
+  .hero-cta {
+    flex-direction: column;
+    align-items: center;
+  }
+ /* ---------------------------------------------------------------
+   AUDIO PLAYER (fixed bottom-right corner)
+--------------------------------------------------------------- */
+.audio-player {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--colour-surface-2);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  z-index: 50;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+.audio-label {
+  font-size: 0.75rem;
+  font-family: var(--font-display);
+  color: var(--colour-accent);
+  margin-bottom: 0.4rem;
+}
+audio {
+  width: 220px;
+  accent-color: var(--colour-primary);
+  display: block;
+}
+}
